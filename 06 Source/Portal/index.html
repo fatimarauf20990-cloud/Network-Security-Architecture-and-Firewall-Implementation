@@ -1,0 +1,95 @@
+﻿<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Network Security Architecture and Firewall Implementation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081421;color:#eff6ff;font:16px/1.55 system-ui,sans-serif}main,header{max-width:1140px;margin:auto;padding:22px 4%}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #294258}small,b,label{color:#afc7dd}strong,.accent{color:#63e9dd}h1{font-size:clamp(28px,4vw,46px);letter-spacing:-.04em;line-height:1.12;margin:12px 0 24px;max-width:830px}h2{margin:0 0 8px;font-size:23px}p{margin:8px 0 16px;color:#bfd1e3}nav,.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}button,input,select{font:inherit;border:1px solid #38556e;color:inherit;border-radius:10px;background:#10253a;padding:12px;max-width:100%}button{cursor:pointer;font-weight:600}button:hover,button[aria-pressed=true]{border-color:#62e5dc;background:#113c46;color:#8cfff1}button:focus-visible,input:focus,select:focus{outline:3px solid #ffc466}section{border:1px solid #2b455c;border-radius:19px;padding:clamp(16px,3vw,32px);background:linear-gradient(125deg,#132b44,#0d1d30);margin:18px 0}code,.tag{font:14px monospace;letter-spacing:.03em}.tag{color:#7ceadf}#zones button{text-align:left;border-top:4px solid var(--c);padding:16px 12px}code{display:block;margin-top:7px;color:#c3daed}.box{background:#081928;border-left:4px solid #5ed7cb;border-radius:8px;padding:16px;margin:18px 0 0}.block{border-color:#ffab82}.block strong{color:#ffab82}select,input{display:block;width:100%;margin-top:6px}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px}.action{background:#76e9da;color:#062a30}.record{display:grid;grid-template-columns:2fr 1fr 1.5fr;gap:14px;align-items:center;border-top:1px solid #314b60;padding:12px 0}.record small{display:block}footer{color:#8faac3;margin:18px 0} @media(max-width:760px){nav,.grid{grid-template-columns:1fr 1fr}.record{grid-template-columns:1fr}button{font-size:14px}}
+</style>
+<header><span class="tag">CS 353 &nbsp; / &nbsp; INFORMATION SECURITY</span><small>NUST Balochistan Campus</small></header>
+<main>
+<h1>Network Security Architecture <span class="accent">and Firewall Implementation</span></h1>
+<nav aria-label="Lab views"></nav>
+<section>
+<div class="row"><h2>OPNsense · Four network zones</h2><small>Design diagram · Select a zone</small></div>
+<p>Each VMware LAN segment connects to a separate firewall interface. The addresses below belong to the firewall.</p>
+<div class="grid" id="zones"></div>
+<div id="detail" class="box" aria-live="polite"></div>
+</section>
+<section hidden>
+<h2>Would the policy allow this connection?</h2>
+<p>Choose a new connection between lab endpoints. This model explains the intended rules. It sends no traffic and does not read the live firewall.</p>
+<div class="fields"><label>From<select id="src"></select></label><label>To<select id="dst"></select></label><label>Service<select id="svc"><option>HTTP · TCP 80</option><option>HTTPS · TCP 443</option><option>ICMP echo</option></select></label></div>
+<div class="box" id="decision" aria-live="polite"></div>
+<p>Stateful filtering lets the server reply to an allowed request. Starting a new connection in the reverse direction is a separate decision.</p>
+</section>
+<section hidden>
+<h2>Portal availability</h2>
+<p>Request this page again without using the browser cache. Run this from the User VM to demonstrate access across two zones.</p>
+<button id="check" class="action">Check this page</button>
+<div class="box" id="result" role="status">No check yet.</div>
+<p>A successful response on the Server VM confirms local availability only. Use the OPNsense log to identify which rule handled a User request.</p>
+</section>
+<section hidden>
+<div class="row"><h2>Test evidence</h2><strong id="count"></strong></div>
+<p>Record observations manually. For a denial, confirm a matching firewall block log. A timeout alone is inconclusive.</p>
+<div id="records"></div>
+<div class="row"><button class="action" id="download">Export CSV</button><small>Entries last until you reload or close this tab. Export first.</small></div>
+</section>
+<footer>Isolated VMware lab &nbsp; / &nbsp; Employee portal &nbsp; / &nbsp; 10.10.10.10 · TCP 80</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const views=[...document.querySelectorAll('section')];
+function tabs(parent,names,select){
+ const buttons=names.map((name,i)=>{
+ const b=document.createElement('button');b.textContent=name;parent.append(b);
+ b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));select(i)};return b});
+ buttons[0].click();return buttons
+}
+tabs(document.querySelector('nav'),['01  Network map','02  Policy model','03  HTTP check','04  Test results'],i=>views.forEach((v,j)=>v.hidden=i!==j));
+const zones=[
+ ['USER','em1','10.10.20.1','10.10.20.10','Employees can request the internal portal over HTTP. Other server services are outside the approved policy.','#6de0d1'],
+ ['SERVER','em2','10.10.10.1','10.10.10.10','Hosts the portal on TCP 80. The policy blocks new sessions to employees and visitors.','#7ab7ff'],
+ ['GUEST','em3','10.10.30.1','10.10.30.10','The visitor VM must remain isolated from employees and servers.','#ffb882'],
+ ['WAN','em0','192.168.50.1','No upstream router','This simulated external boundary has no internet uplink. Unsolicited incoming connections are denied by design.','#c3a1ff']];
+tabs($('zones'),zones.map(z=>z[0]),i=>{
+ const z=zones[i];$('detail').innerHTML='<strong>LAB-'+z[0]+' / '+z[1]+'</strong> &nbsp; '+(i===3?'':'Planned endpoint · ')+z[3]+'<br>'+z[4]
+}).forEach((b,i)=>{b.style.setProperty('--c',zones[i][5]);const c=document.createElement('code');c.textContent=zones[i][2]+'/24';b.append(c)});
+for(const id of ['src','dst']) zones.slice(0,3).forEach(z=>$(id).add(new Option(z[0],z[0])));
+$('dst').selectedIndex=1;
+function decide(){
+ const s=$('src').value,d=$('dst').value,same=s===d,pass=s==='USER'&&d==='SERVER'&&$('svc').selectedIndex===0;
+ const why=same?'Same-zone traffic may bypass the gateway. This model covers connections between zones.':pass?'Employees need access to the portal at 10.10.10.10 on TCP 80.':s==='GUEST'?'Visitors have no approved path to either internal zone.':s==='SERVER'?'Servers cannot initiate new sessions into User or Guest.':'Only HTTP to the Server endpoint is approved for employees in this model.';
+ $('decision').className='box'+(pass||same?'':' block');
+ $('decision').innerHTML='<strong>'+(same?'Outside model':pass?'Expected · ALLOW':'Expected · DENY')+'</strong><br>'+why
+}
+for(const id of ['src','dst','svc'])$(id).onchange=decide;decide();
+$('check').onclick=async()=>{
+ const r=$('result');if(!/^https?:$/.test(location.protocol)){r.textContent='Open http://10.10.10.10 on a lab VM to run this check.';return}
+ $('check').disabled=true;r.textContent='Requesting page…';const start=performance.now();
+ try{const res=await fetch(location.href,{cache:'no-store',signal:AbortSignal.timeout(5000)});await res.text();r.textContent=location.host+' · HTTP '+res.status+' · '+Math.round(performance.now()-start)+' ms · '+new Date().toISOString()}
+ catch{r.textContent='No complete response within the check. Verify the web service and compare firewall logs before assigning a cause.'}
+ finally{$('check').disabled=false}
+};
+const cases=['User → Server · HTTP 80','User → Server · HTTPS 443','Guest → Server · ICMP','Guest → User · ICMP','Server → User · ICMP'];
+const rows=cases.map((name,i)=>{
+ const id='TC-0'+(i+1),expected=i?'Deny':'Allow',div=document.createElement('div');div.className='record';
+ div.innerHTML='<div><b>'+id+'</b> '+name+'<small>Expected · '+expected+' &nbsp; <strong></strong></small></div><select aria-label="'+id+' observed"><option>Pending</option><option>Allow</option><option>Deny</option><option>Inconclusive</option></select><input placeholder="Log or screenshot ID" aria-label="'+id+' evidence">';
+ $('records').append(div);const s=div.querySelector('select'),n=div.querySelector('input'),out=div.querySelector('strong');
+ s.onchange=n.oninput=update;return {id,name,expected,s,n,out}
+});
+function update(){
+ let passed=0;for(const {s,n,out,expected} of rows){
+ const state=s.selectedIndex===0?'Pending':s.selectedIndex===3?'Inconclusive':!n.value.trim()?'Needs evidence':s.value===expected?'Pass':'Fail';
+ out.textContent=state;if(state==='Pass')passed++
+ }$('count').textContent=passed+' / 5 passed'
+}update();
+$('download').onclick=()=>{
+ const data=[['ID','Connection','Expected','Observed','Evidence','Result'],...rows.map(x=>[x.id,x.name,x.expected,x.s.value,x.n.value,x.out.textContent])];
+ const quote=v=>'"'+(/^[\s]*[=+@-]/.test(v)?"'":'')+v.replaceAll('"','""')+'"';
+ const url=URL.createObjectURL(new Blob(['\uFEFF'+data.map(row=>row.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='CS353-test-results.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+};
+</script>
+</html>

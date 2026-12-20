@@ -1,0 +1,4 @@
+utc,source,sourcePort,destination,service,rule,expected,observed,ms
+2026-12-20T13:00:49+00:00,10.10.20.10,42445,10.10.10.10,HTTP 80,R06,Allow,Success - HTTP 200,26
+2026-12-20T13:00:49+00:00,10.10.30.10,38353,10.10.10.10,HTTP 80,R01,Block,Timed out,4015
+2026-12-20T13:00:49+00:00,10.10.10.10,33585,10.10.10.10,HTTP 80,Local,Local,Success - HTTP 200,21

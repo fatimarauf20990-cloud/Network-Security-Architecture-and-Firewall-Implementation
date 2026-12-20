@@ -1,0 +1,27 @@
+2026-12-14T11:03:52.517198+00:00
+hostname
+group16-user
+Exit 0
+ip -br address
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             10.10.20.10/24 fe80::74c5:96b3:aaf5:cfaa/64 
+Exit 0
+ip route
+default via 10.10.20.1 dev ens33 proto static metric 20100 
+10.10.20.0/24 dev ens33 proto kernel scope link src 10.10.20.10 metric 100 
+Exit 0
+python3 -c import socket; c=socket.create_connection(("10.10.10.10",80),4);print("Connected",c.getsockname());c.close()
+Connected ('10.10.20.10', 60924)
+Exit 0
+python3 -c import socket; c=socket.create_connection(("10.10.10.10",443),4);print("Connected",c.getsockname());c.close()
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import socket; c=socket.create_connection(("10.10.10.10",443),4);print("Connected",c.getsockname());c.close()
+                     ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socket.py", line 870, in create_connection
+    raise exceptions[0]
+  File "/usr/lib/python3.14/socket.py", line 855, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+TimeoutError: timed out
+Exit 1

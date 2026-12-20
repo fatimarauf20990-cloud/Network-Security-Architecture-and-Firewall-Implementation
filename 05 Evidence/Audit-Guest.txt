@@ -1,0 +1,28 @@
+Guest 2026-12-14T11:34:15.699334+00:00
+lo               UNKNOWN        127.0.0.1/8 
+ens33            UP             10.10.30.10/24 
+ default via 10.10.30.1 dev ens33 proto static metric 20100 
+10.10.30.0/24 dev ens33 proto kernel scope link src 10.10.30.10 metric 100 
+
+capture ready bytes 24
+2026-12-14T11:34:35.931147+00:00 10.10.10.10 PING 10.10.10.10 (10.10.10.10) 56(84) bytes of data.
+
+--- 10.10.10.10 ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1014ms
+
+
+2026-12-14T11:34:37.963174+00:00 10.10.20.10 PING 10.10.20.10 (10.10.20.10) 56(84) bytes of data.
+
+--- 10.10.20.10 ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1023ms
+
+
+2026-12-14T11:34:40.008469+00:00 ('10.10.30.10', 58935) to 10.10.30.1 443
+TimeoutError timed out
+
+tcpdump: listening on ens33, link-type EN10MB (Ethernet), snapshot length 128 bytes
+3 packets captured
+3 packets received by filter
+0 packets dropped by kernel
+
+2026-12-14T11:34:49.974883+00:00 done

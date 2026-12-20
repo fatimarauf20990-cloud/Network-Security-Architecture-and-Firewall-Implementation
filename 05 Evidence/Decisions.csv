@@ -1,0 +1,17 @@
+__timestamp__,interface,dir,src,srcport,dst,dstport,protoname,action,label,rid
+2026-12-14T03:30:50,em1,in,10.10.20.10,55527,10.10.10.10,80,tcp,pass,R06 - Allow User to Web Server HTTP,aea142c9-3068-45f1-a43c-5622a4fbf2d1
+2026-12-14T03:30:50,em1,in,10.10.20.10,37129,10.10.10.10,443,tcp,block,R07 - Block Unauthorized Server Access,008d3167-1c98-423e-ae0c-4bbc760256b1
+2026-12-14T03:30:51,em1,in,10.10.20.10,37129,10.10.10.10,443,tcp,block,R07 - Block Unauthorized Server Access,008d3167-1c98-423e-ae0c-4bbc760256b1
+2026-12-14T03:30:52,em1,in,10.10.20.10,37129,10.10.10.10,443,tcp,block,R07 - Block Unauthorized Server Access,008d3167-1c98-423e-ae0c-4bbc760256b1
+2026-12-14T03:34:07,em3,in,10.10.30.10,,10.10.10.10,,icmp,block,Block Guest to Server,aebc24c6-9b82-4030-a980-2e4d0095197e
+2026-12-14T03:34:08,em3,in,10.10.30.10,,10.10.10.10,,icmp,block,Block Guest to Server,aebc24c6-9b82-4030-a980-2e4d0095197e
+2026-12-14T03:34:09,em3,in,10.10.30.10,,10.10.20.10,,icmp,block,R02 - Block Guest to User,154f2d0e-98f8-405a-aad7-91f6d6a8dc94
+2026-12-14T03:34:10,em3,in,10.10.30.10,,10.10.20.10,,icmp,block,R02 - Block Guest to User,154f2d0e-98f8-405a-aad7-91f6d6a8dc94
+2026-12-14T03:34:11,em3,in,10.10.30.10,58935,10.10.30.1,443,tcp,block,Default deny / state violation rule,02f4bab031b57d1e30553ce08e0ec131
+2026-12-14T03:34:12,em3,in,10.10.30.10,58935,10.10.30.1,443,tcp,block,Default deny / state violation rule,02f4bab031b57d1e30553ce08e0ec131
+2026-12-14T03:34:13,em3,in,10.10.30.10,58935,10.10.30.1,443,tcp,block,Default deny / state violation rule,02f4bab031b57d1e30553ce08e0ec131
+2026-12-14T03:34:44,em2,in,10.10.10.10,,10.10.20.10,,icmp,block,R03 - Block Server to User,cde8ddf3-092c-4ebd-86d2-a7b034ed110f
+2026-12-14T03:34:45,em2,in,10.10.10.10,,10.10.20.10,,icmp,block,R03 - Block Server to User,cde8ddf3-092c-4ebd-86d2-a7b034ed110f
+2026-12-14T03:34:47,em2,in,10.10.10.10,54225,10.10.10.1,443,tcp,block,Default deny / state violation rule,02f4bab031b57d1e30553ce08e0ec131
+2026-12-14T03:34:48,em2,in,10.10.10.10,54225,10.10.10.1,443,tcp,block,Default deny / state violation rule,02f4bab031b57d1e30553ce08e0ec131
+2026-12-14T03:34:49,em2,in,10.10.10.10,54225,10.10.10.1,443,tcp,block,Default deny / state violation rule,02f4bab031b57d1e30553ce08e0ec131

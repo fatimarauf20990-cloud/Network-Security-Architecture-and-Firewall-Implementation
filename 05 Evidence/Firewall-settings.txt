@@ -1,0 +1,13 @@
+OPNsense lab | 14 December 2026 | selected authenticated HTTPS form values
+True means checked. False means unchecked.
+/interfaces.php?if=wan 200
+blockpriv True
+blockbogons True
+/system_advanced_admin.php 200
+enablesshd False
+/system_advanced_firewall.php 200
+logdefaultblock True
+logdefaultpass True
+noantilockout False
+
+The noantilockout checkbox is negative. False leaves the automatic exception active.

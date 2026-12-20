@@ -1,0 +1,17 @@
+NETWORK SECURITY ARCHITECTURE AND FIREWALL IMPLEMENTATION
+Group 16   /   CS 353   /   NUST Balochistan Campus
+
+01   Present the revised PowerPoint or use the PDF. The speaking guide follows the same 9 slides.
+02   Watch the narrated dashboard replay. It uses the actual interface and saved HTTP results from 20 December. The highlighted ping and TCP 443 controls are explained without simulating results.
+03   Read the technical report and original project requirements.
+04   Open the topology and the five documented test cases.
+05   Use the logs, screenshots and packet captures as supporting evidence. Dashboard-HTTP.csv contains the separate demonstration requests. A timeout requires a matching firewall entry to confirm a block.
+06   The server portal and local dashboard are separate applications.
+
+RUN THE DEMO
+In each configured Ubuntu VM, launch Group16 Live Tests or visit http://127.0.0.1:18716/ while the service is running. Compare Test server website on User and Guest. On User, open https://10.10.20.1 and select Firewall > Log Files > Live View. Compare the source, destination, protocol, port and action. The Server self-test stays local.
+
+REBUILD ON CONFIGURED LAB MACHINES
+Use the network addresses in the topology. On Server place Portal/index.html in the web root of the existing port 80 service. For a fresh dashboard install, copy the Dashboard directory to each Ubuntu VM. In a logged-in Ubuntu desktop terminal inside that directory run python3 install.py User, substituting Server or Guest on the other machines. Requires ens33, the lab IPv4 addresses, Python 3.10+, systemd user services, ping and Firefox. The installer runs one website check and creates an application launcher.
+
+This team package excludes live VM disks, installation media, transient VMware files, superseded decks and earlier videos. Keep the evidence within the project team and instructor.

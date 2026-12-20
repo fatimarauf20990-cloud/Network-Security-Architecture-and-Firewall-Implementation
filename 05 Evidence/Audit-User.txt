@@ -1,0 +1,17 @@
+User 2026-12-14T11:31:17.939998+00:00
+lo               UNKNOWN        127.0.0.1/8 
+ens33            UP             10.10.20.10/24 
+ default via 10.10.20.1 dev ens33 proto static metric 20100 
+10.10.20.0/24 dev ens33 proto kernel scope link src 10.10.20.10 metric 100 
+
+2026-12-14T11:31:18.872428+00:00 ('10.10.20.10', 55527) to 10.10.10.10 80
+Connected
+2026-12-14T11:31:18.876343+00:00 ('10.10.20.10', 37129) to 10.10.10.10 443
+TimeoutError timed out
+
+tcpdump: listening on ens33, link-type EN10MB (Ethernet), snapshot length 96 bytes
+10 packets captured
+10 packets received by filter
+0 packets dropped by kernel
+
+/ 200

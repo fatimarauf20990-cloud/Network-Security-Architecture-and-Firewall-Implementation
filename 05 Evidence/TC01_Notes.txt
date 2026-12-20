@@ -1,0 +1,7 @@
+﻿TC-01   /   Approved employee access
+The USER inbound entries in TC01_Firewall_Log.png show TCP 80 permitted under R06.
+TC01_HTTP_Success.png records a browser HTTP 200 response in 105 ms.
+TC01_HTTP.pcap holds 20 packets. Wireshark.txt contains the TShark decoding.
+The TCP handshake spans frames 1 through 3, the GET is in frame 4, and the
+complete HTTP response is decoded in frame 16. These service observations
+are from separate requests. No counter increase is inferred from the log.

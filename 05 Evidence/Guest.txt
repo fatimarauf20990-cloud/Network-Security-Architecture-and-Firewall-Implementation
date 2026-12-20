@@ -1,0 +1,26 @@
+2026-12-14T11:06:52.568575+00:00
+hostname
+group16-guest
+Exit 0
+ip -br address
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             10.10.30.10/24 fe80::6eee:f9c2:3f0b:1f12/64 
+Exit 0
+ip route
+default via 10.10.30.1 dev ens33 proto static metric 20100 
+10.10.30.0/24 dev ens33 proto kernel scope link src 10.10.30.10 metric 100 
+Exit 0
+ping -n -c 2 -W 2 10.10.10.10
+PING 10.10.10.10 (10.10.10.10) 56(84) bytes of data.
+
+--- 10.10.10.10 ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1008ms
+
+Exit 1
+ping -n -c 2 -W 2 10.10.20.10
+PING 10.10.20.10 (10.10.20.10) 56(84) bytes of data.
+
+--- 10.10.20.10 ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1061ms
+
+Exit 1

@@ -1,0 +1,6 @@
+﻿ID,Path,Service,Expected,Observed,Rule,Evidence,Assessment,Firewall proof
+TC-01,User to Server,TCP 80,Allow,HTTP 200,R06,TC01_HTTP.pcap,Pass,R06 pass log and HTTP 200
+TC-02,User to Server,TCP 443,Deny,4 s timeout,R07,User.txt,Pass,Decisions.csv / R07
+TC-03,Guest to Server,ICMP,Deny,0 of 2 replies,R01,Guest.txt,Pass,Guest-blocks.png / R01
+TC-04,Guest to User,ICMP,Deny,0 of 2 replies,R02,Guest.txt,Pass,Guest-blocks.png / R02
+TC-05,Server to User,ICMP,Deny,0 of 2 replies,R03,Server.txt,Pass,Decisions.csv / R03
